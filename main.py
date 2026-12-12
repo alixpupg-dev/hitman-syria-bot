@@ -15,6 +15,7 @@ from telegram.ext import (
 BOT_TOKEN = os.getenv("BOT_TOKEN", "9089301971:AAFnEuWuqJMggCmLUwVxBVRRdrh6pEDyr1A")
 ADMIN_CHAT_ID = int(os.getenv("ADMIN_CHAT_ID", "6177868528"))
 BANK_IMAGE_PATH = "bank_account.jpg"
+BANK_ACCOUNT_ID = "4b48bf4a74f2f7ff1f9a17a031899d39"
 
 # ==========================================
 # 2. قائمة الخدمات والباقات والأسعار بالدولار ($)
