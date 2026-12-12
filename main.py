@@ -153,7 +153,11 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
     elif data.startswith("pkg_"):
         _, cat_key, app_key, idx_str = data.split("_", 3)
-        app_name, packages = CATEGORIES[cat_key]["items"][app_key]
+        items = CATEGORIES.get(cat_key, {}).get("items", {})
+if app_key not in items:
+    await query.answer("هذا الخيار غير متوفر حالياً", show_alert=True)
+    return
+app_name, packages = items[app_key]
         pkg_name, price = packages[int(idx_str)]
 
         context.user_data["package"] = pkg_name
