@@ -1,20 +1,14 @@
+import os
 import telebot
 from telebot import types
 
-# ==========================================
-# الإعدادات الأساسية للبوت
-# ==========================================
 BOT_TOKEN = "9089301971:AAFnEuWuqJMggCmLUwVxBVRRdrh6pEDyr1A"
 BANK_ACCOUNT_ID = "4b48bf4a74f2f7ff1f9a17a031899d39"
 BARCODE_FILE = "bank_account.jpg"
 bot = telebot.TeleBot(BOT_TOKEN, parse_mode="Markdown")
 
-# تخزين حالة الطلب المؤقتة لكل مستخدم
 user_orders = {}
 
-# ==========================================
-# قائمة الخدمات والباقات والأسعار بالدولار
-# ==========================================
 CATEGORIES = {
     "games": {
         "title": "شحن الألعاب 🎮",
@@ -170,17 +164,35 @@ def receive_order_details(message):
         "ثم أرسل إشعار التحويل وسنرد عليك خلال دقائق."
     )
     user_orders.pop(message.from_user.id, None)
-            bot.send_message(
-        message.chat.id,
-        summary,
-        parse_mode=None,
-        reply_markup=main_menu_keyboard(),
-    )
+
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    photo_path = os.path.join(base_dir, BARCODE_FILE)
+
+    if not os.path.exists(photo_path):
+        bot.send_message(
+            message.chat.id,
+            summary + f"\n\n(لم أجد ملف الصورة في المسار: {photo_path})",
+            parse_mode=None,
+            reply_markup=main_menu_keyboard(),
+        )
+        return
+
     try:
-        with open(BARCODE_FILE, "rb") as photo:
-            bot.send_photo(message.chat.id, photo)
+        with open(photo_path, "rb") as photo:
+            bot.send_photo(
+                message.chat.id,
+                photo,
+                caption=summary,
+                parse_mode=None,
+                reply_markup=main_menu_keyboard(),
+            )
     except Exception as e:
-        bot.send_message(message.chat.id, f"تعذر إرسال الباركود: {e}", parse_mode=None)
+        bot.send_message(
+            message.chat.id,
+            summary + f"\n\n(تعذر إرسال الصورة: {e})",
+            parse_mode=None,
+            reply_markup=main_menu_keyboard(),
+        )
 
 
 if __name__ == "__main__":
