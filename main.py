@@ -160,7 +160,7 @@ def receive_order_details(message):
         f"• الخدمة: {order['item_name']}\n"
         f"• السعر: {order['price']}$\n"
         f"• البيانات/الرابط: {order['details']}\n\n"
-        f"لإتمام الدفع، حوّل المبلغ إلى:\n{BANK_ACCOUNT_ID}\n"
+        f"لإتمام الدفع، حوّل المبلغ إلى حساب الشام كاش👈🏻:\n{BANK_ACCOUNT_ID}\n"
         "ثم أرسل إشعار التحويل وسنرد عليك خلال دقائق."
     )
     user_orders.pop(message.from_user.id, None)
