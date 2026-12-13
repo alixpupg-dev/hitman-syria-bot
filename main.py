@@ -159,19 +159,25 @@ def handle_item_selection(call):
 @bot.message_handler(func=lambda message: message.from_user.id in user_orders)
 def receive_order_details(message):
     order = user_orders[message.from_user.id]
-    order["details"] = message.text.strip()
+    order["details"] = (message.text or "").strip()
 
     summary = (
-        "✅ *ملخص طلبك:*\n"
-        f"• الخدمة: *{order['item_name']}*\n"
-        f"• السعر: *{order['price']}$*\n"
-        f"• البيانات/الرابط: `{order['details']}`\n\n"
-        f"لإتمام الدفع، حوّل المبلغ إلى:\n`{BANK_ACCOUNT_ID}`\n"
+        "✅ ملخص طلبك:\n"
+        f"• الخدمة: {order['item_name']}\n"
+        f"• السعر: {order['price']}$\n"
+        f"• البيانات/الرابط: {order['details']}\n\n"
+        f"لإتمام الدفع، حوّل المبلغ إلى:\n{BANK_ACCOUNT_ID}\n"
         "ثم أرسل إشعار التحويل وسنرد عليك خلال دقائق."
     )
     user_orders.pop(message.from_user.id, None)
     with open(BARCODE_FILE, "rb") as photo:
-    bot.send_photo(message.chat.id, photo, caption=summary, reply_markup=main_menu_keyboard())
+        bot.send_photo(
+            message.chat.id,
+            photo,
+            caption=summary,
+            parse_mode=None,
+            reply_markup=main_menu_keyboard(),
+        )
 
 
 if __name__ == "__main__":
