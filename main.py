@@ -80,50 +80,7 @@ CATEGORIES = {
             "metch": ("ميتش / ووكي (Metch / Wakie)", [("باقة شحن", "3.50$")]),
         },
     },
-        "boost": {
-        "title": "🚀 رشق متابعين ولايكات",
-        "prompt": "أرسل رابط الحساب أو المنشور أو اسم المستخدم (@username) المطلوب:",
-        "items": {
-            "ig_followers": (
-                "متابعين انستغرام (Instagram Followers)",
-                [
-                    ("متابع حقيقي 30k", "30.00$"),
-                    ("متابع حقيقي 100k", "80.00$"),
-                ],
-            ),
-            "yt_subs": (
-                "مشتركين يوتيوب (YouTube Subscribers)",
-                [
-                    ("حقيقي 10k", "11.00$"),
-                    ("حقيقي 20k", "18.00$"),
-                ],
-            ),
-            "ig_likes": (
-                "لايكات انستغرام (Instagram Likes)",
-                [
-                    ("10,000 لايك", "10.00$"),
-                    ("50,000 لايك", "45.00$"),
-                ],
-            ),
-            "yt_likes": (
-                "لايكات يوتيوب (YouTube Likes)",
-                [
-                    ("10k لايك", "10.00$"),
-                ],
-            ),
-        },
-    },
-    "services": {
-        "title": "خدمات وحسابات رقمية 📱",
-        "prompt": "أرسل **البريد الإلكتروني أو اسم المستخدم أو وسيلة التواصل** المطلوبة للخدمة:",
-        "items": {
-            "icloud_acc": ("حساب آيكلاود (iCloud Account)", [
-                ("حساب آيكلاود", "5.00$"),
-            ]),
-            "us_number": ("رقم أمريكي وهمي (US Virtual Number)", [
-                ("رقم أمريكي — ضمان شهر", "2.00$"),
-        },
-    },
+
 def home_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup([
         [InlineKeyboardButton("🎮 شحن الألعاب (12)", callback_data="cat_games")],
