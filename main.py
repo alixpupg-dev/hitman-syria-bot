@@ -57,7 +57,24 @@ CATEGORIES = {
             "us_virtual_number": {"name": "رقم أمريكي وهمي (ضمان شهر)", "price": 2.0},
         },
     },
-}
+    "dating_apps": {
+        "title": "تطبيقات التعارف 💬",
+        "prompt": "أرسل **البريد الإلكتروني أو اسم المستخدم/الحساب** المطلوب تفعيل أو شحن الخدمة عليه:",
+        "items": {
+            "tinder_plus": {"name": "Tinder Plus — شهر", "price": 4},
+            "tinder_gold": {"name": "Tinder Gold — شهر", "price": 7},
+            "tinder_platinum": {"name": "Tinder Platinum — شهر", "price": 10},
+            "bumble_boost": {"name": "Bumble Boost — شهر", "price": 5},
+            "bumble_premium": {"name": "Bumble Premium — شهر", "price": 9},
+            "hinge_plus": {"name": "Hinge+ — شهر", "price": 6},
+            "hinge_x": {"name": "HingeX — شهر", "price": 11},
+            "badoo_premium": {"name": "Badoo Premium — شهر", "price": 4},
+            "okcupid_basic": {"name": "OkCupid Basic — شهر", "price": 5},
+            "muzz_gold": {"name": "Muzz Gold — شهر", "price": 7},
+            "boosts_5": {"name": "تعزيز ظهور / Boosts (5 مرات)", "price": 6},
+            "dating_vip": {"name": "باقة VIP شاملة — شهر", "price": 15},
+        },
+    },
 
 
 def main_menu_keyboard():
