@@ -170,14 +170,17 @@ def receive_order_details(message):
         "ثم أرسل إشعار التحويل وسنرد عليك خلال دقائق."
     )
     user_orders.pop(message.from_user.id, None)
+            bot.send_message(
+        message.chat.id,
+        summary,
+        parse_mode=None,
+        reply_markup=main_menu_keyboard(),
+    )
+    try:
         with open(BARCODE_FILE, "rb") as photo:
-        bot.send_photo(
-            message.chat.id,
-            photo,
-            caption=summary,
-            parse_mode=None,
-            reply_markup=main_menu_keyboard(),
-        )
+            bot.send_photo(message.chat.id, photo)
+    except Exception as e:
+        bot.send_message(message.chat.id, f"تعذر إرسال الباركود: {e}", parse_mode=None)
 
 
 if __name__ == "__main__":
