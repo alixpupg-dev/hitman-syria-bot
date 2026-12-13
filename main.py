@@ -167,7 +167,7 @@ def receive_order_details(message):
         f"• السعر: *{order['price']}$*\n"
         f"• البيانات/الرابط: `{order['details']}`\n\n"
         f"لإتمام الدفع، حوّل المبلغ إلى:\n`{BANK_ACCOUNT_ID}`\n"
-        "ثم أرسل إشعار التحويل أو تواصل مع الإدارة."
+        "ثم أرسل إشعار التحويل وسنرد عليك خلال دقائق."
     )
     user_orders.pop(message.from_user.id, None)
     bot.send_message(message.chat.id, summary, reply_markup=main_menu_keyboard())
