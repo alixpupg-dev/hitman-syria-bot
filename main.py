@@ -170,7 +170,8 @@ def receive_order_details(message):
         "ثم أرسل إشعار التحويل وسنرد عليك خلال دقائق."
     )
     user_orders.pop(message.from_user.id, None)
-    bot.send_message(message.chat.id, summary, reply_markup=main_menu_keyboard())
+    with open(BARCODE_FILE, "rb") as photo:
+    bot.send_photo(message.chat.id, photo, caption=summary, reply_markup=main_menu_keyboard())
 
 
 if __name__ == "__main__":
