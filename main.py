@@ -130,6 +130,7 @@ def home_keyboard() -> InlineKeyboardMarkup:
         [InlineKeyboardButton("🎬 اشتراكات وبرامج (8)", callback_data="cat_streaming")],
         [InlineKeyboardButton("⭐ تيليغرام ومنصات (6)", callback_data="cat_social")],
         [InlineKeyboardButton("💬 تطبيقات تعارف ودردشة (9)", callback_data="cat_dating")],
+        [InlineKeyboardButton("🚀 رشق متابعين ولايكات (4)", callback_data="cat_boost")],
     ])
 
 
