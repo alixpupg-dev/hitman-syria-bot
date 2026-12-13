@@ -75,7 +75,7 @@ CATEGORIES = {
             "dating_vip": {"name": "باقة VIP شاملة — شهر", "price": 15},
         },
     },
-
+}
 
 def main_menu_keyboard():
     markup = types.InlineKeyboardMarkup(row_width=1)
