@@ -99,7 +99,6 @@ CATEGORIES = {
             "yt_likes": ("لايكات يوتيوب (YouTube Likes)", [
                 ("10k لايك", "10.00$"),
                 ("20k لايك", "18.00$"),
-            ]),
         },
     },
     "services": {
@@ -111,10 +110,8 @@ CATEGORIES = {
             ]),
             "us_number": ("رقم أمريكي وهمي (US Virtual Number)", [
                 ("رقم أمريكي — ضمان شهر", "2.00$"),
-            ]),
         },
     },
-}
 def home_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup([
         [InlineKeyboardButton("🎮 شحن الألعاب (12)", callback_data="cat_games")],
