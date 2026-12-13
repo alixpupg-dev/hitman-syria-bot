@@ -4,8 +4,7 @@ from telebot import types
 # ==========================================
 # الإعدادات الأساسية للبوت
 # ==========================================
-BOT_TOKEN = "9089301971:AAFnEuWuqJMggCmL
-UwVxBVRRdrh6pEDyr1A"
+BOT_TOKEN = "9089301971:AAFnEuWuqJMggCmLUwVxBVRRdrh6pEDyr1A"
 BANK_ACCOUNT_ID = "4b48bf4a74f2f7ff1f9a17a031899d39"
 
 bot = telebot.TeleBot(BOT_TOKEN, parse_mode="Markdown")
